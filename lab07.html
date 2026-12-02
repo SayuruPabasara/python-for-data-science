@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 07 — Building an Artificial Neural Network (ANN) | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill active" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#overview">Objective &amp; Dataset</a></li>
+        <li><a href="#step-1">Step 1: Data Preparation</a></li>
+        <li><a href="#step-2">Step 2: Build ANN Model</a></li>
+        <li><a href="#step-3">Step 3: Train the Model</a></li>
+        <li><a href="#step-4">Step 4: Evaluate the Model</a></li>
+        <li><a href="#step-5">Step 5: Experimentation</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 07</span>
+          <span class="snippet-count">6 Verbatim Code Blocks</span>
+        </div>
+        <h1>Building an Artificial Neural Network (ANN)</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · Binary Classification with TensorFlow/Keras</p>
+      </header>
+
+      <section id="overview" class="section-block">
+        <h2>Objective &amp; Dataset Overview</h2>
+        <p>
+          Design, train, and evaluate an Artificial Neural Network (ANN) to predict student performance (Pass/Fail)
+          using multiple academic, demographic, and behavioral features.
+        </p>
+        <div class="callout callout-info">
+          <span class="callout-title">Dataset Overview</span>
+          <strong>File:</strong> <code>student_success_expanded_balanced.csv</code> · <strong>Rows:</strong> 951 · <strong>Columns:</strong> 21<br />
+          <strong>Target:</strong> <code>Result</code> &rarr; Pass or Fail<br />
+          <strong>Sample Features:</strong> Age, Gender, Country, AttendanceRate, StudyHoursPerWeek, SleepHours, InternetSpeedMbps,
+          DeviceType, PreviousGPA, QuizScore, AssignmentScore, MidtermScore, FinalScore.
+        </div>
+      </section>
+
+      <section id="step-1" class="section-block">
+        <h2>Step 1: Data Preparation</h2>
+        <h3>1. Load and explore the dataset with Pandas</h3>
+        <ul>
+          <li>Check <code>.shape</code>, <code>.head()</code>, <code>.isnull().sum()</code>, <code>.describe()</code>.</li>
+          <li>Look at value counts of the target: <code>df['Result'].value_counts()</code>.</li>
+        </ul>
+
+        <h3>2. Preprocessing</h3>
+        <ul>
+          <li>Encode categorical variables (Gender, Country, DeviceType, Tutoring, ParentalEducation, LearningStyle) using <strong>One-Hot Encoding</strong>.</li>
+          <li>Convert target column <code>Result</code> &rarr; 1 for Pass, 0 for Fail (Label Encoding).</li>
+          <li>Scale numeric features (<code>StandardScaler</code> or <code>MinMaxScaler</code>).</li>
+        </ul>
+
+        <h3>3. Split dataset</h3>
+        <ul>
+          <li>Train = 80%, Test = 20%.</li>
+          <li>Use <code>train_test_split(stratify=y)</code> to keep balance of Pass/Fail.</li>
+        </ul>
+
+        <div class="callout callout-checkpoint">
+          <span class="callout-title">Checkpoint</span>
+          After this step, you should have training and test sets ready for ANN input.
+        </div>
+      </section>
+
+      <section id="step-2" class="section-block">
+        <h2>Step 2: Build ANN Model</h2>
+
+        <h3>Import Keras</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 2a · Import Keras &amp; Layers</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from tensorflow import keras
+from tensorflow.keras import layers</code></pre>
+          </div>
+        </div>
+
+        <h3>Define architecture (simple starter model)</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 2b · Sequential ANN Architecture</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model = keras.Sequential([
+    layers.Input(shape=(num_features,)),        # number of processed features
+    layers.Dense(32, activation="relu"),        # Hidden Layer 1
+    layers.Dense(16, activation="relu"),        # Hidden Layer 2
+    layers.Dense(1, activation="sigmoid")       # Output layer
+])</code></pre>
+          </div>
+        </div>
+
+        <h3>Compile model</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 2c · Compile Model</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)</code></pre>
+          </div>
+        </div>
+
+        <div class="callout callout-checkpoint">
+          <span class="callout-title">Checkpoint</span>
+          Print <code>model.summary()</code> and note the number of trainable parameters.
+        </div>
+      </section>
+
+      <section id="step-3" class="section-block">
+        <h2>Step 3: Train the Model</h2>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 3 · Fit Model</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">history = model.fit(
+    X_train, y_train,
+    validation_split=0.2,
+    epochs=50,
+    batch_size=32,
+    verbose=1
+)</code></pre>
+          </div>
+        </div>
+
+        <p><strong>Plot training vs validation curves:</strong></p>
+        <ul>
+          <li>Loss over epochs</li>
+          <li>Accuracy over epochs</li>
+        </ul>
+
+        <div class="callout callout-checkpoint">
+          <span class="callout-title">Checkpoint</span>
+          Look at plots. Did the model overfit (val accuracy drops while train accuracy rises)?
+        </div>
+      </section>
+
+      <section id="step-4" class="section-block">
+        <h2>Step 4: Evaluate the Model</h2>
+
+        <h3>1. Evaluate on test data</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 4.1 · Test Set Evaluation</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">test_loss, test_acc = model.evaluate(X_test, y_test)
+print("Test Accuracy:", test_acc)</code></pre>
+          </div>
+        </div>
+
+        <h3>2. Generate predictions and confusion matrix</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 4.2 · Confusion Matrix &amp; Classification Report</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.metrics import confusion_matrix,
+classification_report
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+y_pred = (model.predict(X_test) &gt; 0.5).astype("int32")
+
+cm = confusion_matrix(y_test, y_pred)
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.show()
+
+print(classification_report(y_test, y_pred))</code></pre>
+          </div>
+        </div>
+
+        <div class="callout callout-checkpoint">
+          <span class="callout-title">Checkpoint</span>
+          Compare accuracy with class balance. Is the model biased toward one class?
+        </div>
+      </section>
+
+      <section id="step-5" class="section-block">
+        <h2>Step 5: Experimentation (Optional)</h2>
+        <ul>
+          <li>Change number of neurons/layers (e.g., <code>64-32-16</code>).</li>
+          <li>Try activation functions: <code>relu</code>, <code>tanh</code>, <code>sigmoid</code>.</li>
+          <li>Add Dropout layers (e.g., <code>layers.Dropout(0.3)</code>) to reduce overfitting (if model overfits).</li>
+          <li>Adjust <strong>learning rate</strong> in Adam optimizer.</li>
+        </ul>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="lab06.html">
+          <span class="page-link-dir">&larr; Previous Lab</span>
+          <span class="page-link-title">Lab Sheet 06 · Unsupervised Learning</span>
+        </a>
+        <a class="page-link next" href="lab08.html">
+          <span class="page-link-dir">Next Lab &rarr;</span>
+          <span class="page-link-title">Lab Sheet 08 · Multi-Class ANN</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+

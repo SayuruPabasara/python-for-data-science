@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 02 — EDA &amp; Machine Learning Pipeline Practical | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill active" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#eda-intro">Exploratory Data Analysis</a></li>
+        <li><a href="#task-01">Task 01 — Car Dataset EDA</a></li>
+        <li><a class="toc-sub" href="#t1-step1">1. Import Libraries</a></li>
+        <li><a class="toc-sub" href="#t1-step2">2. Load Dataset</a></li>
+        <li><a class="toc-sub" href="#t1-step3">3. First &amp; Last 5 Rows</a></li>
+        <li><a class="toc-sub" href="#t1-step4">4. Check Data Types</a></li>
+        <li><a class="toc-sub" href="#t1-step5">5. Remove Columns</a></li>
+        <li><a class="toc-sub" href="#t1-step6">6. Rename Columns</a></li>
+        <li><a class="toc-sub" href="#t1-step7">7. Duplicate Rows</a></li>
+        <li><a class="toc-sub" href="#t1-step8">8. Missing / Null Values</a></li>
+        <li><a class="toc-sub" href="#t1-step9">9. Outliers Detection (IQR)</a></li>
+        <li><a class="toc-sub" href="#t1-step10">10. Visualization Plots</a></li>
+        <li><a href="#task-02">Task 02 — ML Pipeline</a></li>
+        <li><a href="#simple-ml">A Simple ML Model</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 02</span>
+          <span class="snippet-count">34 Verbatim Code Blocks</span>
+        </div>
+        <h1>Exploratory Data Analysis and Machine Learning Pipeline Practical</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · IT2011 Artificial Intelligence and Machine Learning</p>
+      </header>
+
+      <section id="eda-intro" class="section-block">
+        <h2>Exploratory Data Analysis (EDA)</h2>
+        <p>
+          Exploratory Data Analysis (EDA) is the process of examining datasets to understand their key characteristics
+          using visual and statistical methods. It involves summarizing the data, identifying patterns, and revealing
+          relationships between variables using histograms, box plots, and scatter plots.
+        </p>
+      </section>
+
+      <section id="task-01" class="section-block">
+        <h2>Task 01 — Car Dataset EDA</h2>
+        <p>
+          Given a car dataset with over 10,000 rows and more than 10 features (including Engine Fuel Type, Engine HP,
+          Transmission Type, Highway MPG, and City MPG), perform EDA in a new Jupyter Notebook named <code>car_data_eda</code>.
+        </p>
+
+        <h3 id="t1-step1">1. Import the Python Libraries</h3>
+        <ul>
+          <li><strong>Pandas</strong>: Data manipulation and real-world data analysis.</li>
+          <li><strong>NumPy</strong>: Numerical operations and multidimensional arrays (<code>ndarray</code>).</li>
+          <li><strong>Seaborn</strong>: Statistical data visualization built on Matplotlib.</li>
+          <li><strong>Matplotlib</strong>: Line charts, bar graphs, scatter plots, and general visualizations.</li>
+        </ul>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 1 — Import Python Libraries</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import pandas as pd
+import numpy as np
+import seaborn as sns                       #visualisation
+import matplotlib.pyplot as plt             #visualisation
+%matplotlib inline
+sns.set(color_codes=True)</code></pre>
+          </div>
+        </div>
+        <p><code>%matplotlib inline</code> displays plots directly below the code cell.</p>
+
+        <h3 id="t1-step2">2. Load the dataset</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 2 — Load cars_data.csv</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df = pd.read_csv("cars_data.csv")</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step3">3. Display the first and the last 5 rows of the data</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 3a — First 5 Rows</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">#displaying first five rows
+
+display(df.head())
+
+# or df.head()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 3b — Last 5 Rows</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">#displaying first five rows
+
+display(df.tail())
+
+# or df.tail()</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step4">4. Check for the Types of the Data in the Dataset</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 4 — Data Types</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.dtypes</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step5">5. Remove the irrelevant columns</h3>
+        <p>Drop Engine Fuel Type, Market Category, Vehicle Style, Popularity, Number of Doors, and Vehicle Size.</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 5 — Drop Columns</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df = df.drop(['Engine Fuel Type', 'Market Category', 'Vehicle Style', 'Popularity', 'Number of Doors', 'Vehicle Size'], axis=1)
+df.head(5)</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step6">6. Renaming the columns</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 6 — Rename Columns</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df = df.rename(columns={"Engine HP": "HP", "Engine Cylinders": "Total Cylinders",
+                        "Transmission Type": "Mechanism",
+                        "Driven_Wheels": "Drive Mode","highway MPG": "MPG-H",
+                        "city mpg": "MPG-C", "MSRP": "Price" })
+
+df.head(5)</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step7">7. Check for Duplicate Rows</h3>
+        <h4>i. Check the dimension of the DataFrame</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 7.i — DataFrame Shape</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.shape</code></pre>
+          </div>
+        </div>
+
+        <h4>ii. Find the duplicate rows</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 7.ii (a) — Count Rows</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.count()      # Used to count the number of rows</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 7.ii (b) — Identify Duplicate Rows</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">duplicate_rows_df = df[df.duplicated()]
+print("number of duplicate rows: ", duplicate_rows_df.shape)</code></pre>
+          </div>
+        </div>
+
+        <h4>iii. Remove the duplicate rows</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 7.iii — Drop Duplicates</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df = df.drop_duplicates()
+df.head(5)</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step8">8. Drop the Missing or Null Values</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 8a — Count Missing Values</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">print(df.isnull().sum())</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 8b — Drop Missing Values</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df = df.dropna()    # Dropping the missing values.
+df.count()</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step9">9. Outliers Detection</h3>
+        <p>Outliers can be visually identified using box plots, then removed using the Interquartile Range (IQR) method.</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 9a — Box Plot (Price)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">sns.boxplot(x=df['Price'])
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 9b — Box Plot (HP)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">sns.boxplot(x=df['HP'])
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 9c — Box Plot (Total Cylinders)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">sns.boxplot(x=df['Total Cylinders'])
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 9d — IQR Outlier Removal</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># Step 1: Identify numeric columns
+numeric_cols = df.select_dtypes(include='number').columns
+
+# Step 2: Compute Q1, Q3, and IQR for only numeric columns
+Q1 = df[numeric_cols].quantile(0.25)
+Q3 = df[numeric_cols].quantile(0.75)
+IQR = Q3 - Q1
+
+# Step 3: Filter rows that are NOT outliers in any numeric column
+# Keep only rows where all numeric values are within the IQR bounds
+condition = ~((df[numeric_cols] &lt; (Q1 - 1.5 * IQR)) | (df[numeric_cols] &gt; (Q3 + 1.5 * IQR))).any(axis=1)
+
+# Step 4: Apply this condition to the full DataFrame (all columns)
+df_cleaned = df[condition]
+
+# Step 5: Check the new shape
+print(df_cleaned.shape)</code></pre>
+          </div>
+        </div>
+
+        <h3 id="t1-step10">10. Visualization Plots</h3>
+        <h4>i. Scatter Plot</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 10.i — Scatter Plot (HP vs Price)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">fig, ax = plt.subplots(figsize=(10,6))
+ax.scatter(df['HP'], df['Price'])
+ax.set_xlabel('HP')
+ax.set_ylabel('Price')
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h4>ii. Histogram</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 10.ii — Histogram (Number of Cars vs Make)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.Make.value_counts().nlargest(40).plot(kind='bar', figsize=(10,5))
+plt.title("Number of cars Vs Make")
+plt.ylabel('Number of cars')
+plt.xlabel('Make');
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h4>iii. Heat Maps</h4>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 01 · Step 10.iii — Correlation Heatmap</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># First, filter only numeric columns for correlation
+numeric_df = df.select_dtypes(include=['float64', 'int64'])
+
+plt.figure(figsize=(10,5))
+c = numeric_df.corr()  # Calculate correlation only on numeric columns
+sns.heatmap(c, cmap="BrBG", annot=True)
+
+# Uncomment to display the plot
+plt.show()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-02" class="section-block">
+        <h2>Task 02 — Machine Learning Pipeline</h2>
+        <p>
+          Perform data preprocessing for <strong>Question 01: Uncovering Learning Pattern</strong> in a new notebook named <code>data_preprocessing</code>:
+        </p>
+        <ol>
+          <li>Open Jupyter Notebook and create a new Notebook named <code>data_preprocessing</code>.</li>
+          <li>Import the Python Library (Hint: Pandas).</li>
+          <li>Load the Dataset in Pandas DataFrame.</li>
+          <li>Display the first and the last 5 rows of the data.</li>
+        </ol>
+
+        <h3>5. Display the column names of the DataFrame</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 5 — Print Column Names</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># Program to print all the column name of the dataframe
+
+print(list(df.columns))</code></pre>
+          </div>
+        </div>
+
+        <h3>6. Display the summary of the DataFrame</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 6 — DataFrame Summary</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.info()</code></pre>
+          </div>
+        </div>
+
+        <h3>7. Display the Descriptive Statistical Features of the DataFrame</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 7 — Descriptive Statistics</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.describe()</code></pre>
+          </div>
+        </div>
+
+        <h3>8. Handling Missing Data</h3>
+        <p><strong>(a)</strong> Finding the missing values (Hint: <code>isnull().sum()</code>).</p>
+        <p><strong>(b)</strong> Fill missing Age and Quiz Score with their mean values:</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 8(b) — Fill Missing Age</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.fillna(df['Age'].mean(), inplace=True)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 8(b) — Fill Missing Quiz Score</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df.fillna(df['Quiz Score'].mean(), inplace=True)</code></pre>
+          </div>
+        </div>
+
+        <h3>9. Encode Categorical Data</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 9 — Label Encoding</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># Gender and Result is encoded using Label Encoding
+
+df["Gender"] = df["Gender"].map({"Male": 1, "Female": 0})
+
+df["Result"] = df["Result"].map({"Pass": 1, "Fail": 0})</code></pre>
+          </div>
+        </div>
+
+        <h3>10. Add a New Feature “EngagementLevel”</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 10 — Feature Engineering</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df["Engagement Level"] = df["Lessons Completed"] / (df["Time Per Week"] + 0.0001)</code></pre>
+          </div>
+        </div>
+
+        <h3>11. Normalize numerical features using MinMaxScaler</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 02 · Step 11 — MinMaxScaler Normalization</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># import MinMaxScaler Library to complete this task
+from sklearn.preprocessing import MinMaxScaler
+
+## Normalization
+
+scaler = MinMaxScaler()
+
+scale_cols = ["Age", "Lessons Completed", "Quiz Score", "Time Per Week", "Engagement Level"]
+
+df[scale_cols] = scaler.fit_transform(df[scale_cols])
+
+df.head()</code></pre>
+          </div>
+        </div>
+        <p><strong>12.</strong> Preview the final preprocessed dataset (Hint: Use <code>print()</code>).</p>
+      </section>
+
+      <section id="simple-ml" class="section-block">
+        <h2>A Simple Machine Learning Model</h2>
+
+        <h3>1. Prepare features (X) and label (y) for model training</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 1 — Separate Features &amp; Target</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">X = df.drop(columns=["StudentID", "Result", "Country"]) # Keep Country unencoded
+
+y = df["Result"] # Target Variable</code></pre>
+          </div>
+        </div>
+
+        <h3>2. Split data into training and testing sets</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 2 — Train/Test Split (80/20)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">#import Libarary
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)</code></pre>
+          </div>
+        </div>
+
+        <h3>3. Build and train a Random Forest Classifier</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 3a — Import RandomForestClassifier</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">#import library
+
+from sklearn.ensemble import RandomForestClassifier</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 3b — Fit &amp; Predict</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model = RandomForestClassifier(random_state=42)
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)</code></pre>
+          </div>
+        </div>
+
+        <h3>4. Model Evaluation</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 4 — Accuracy &amp; Classification Report</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># import Library
+from sklearn.metrics import classification_report, accuracy_score
+
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))</code></pre>
+          </div>
+        </div>
+
+        <h3>5. Check each Feature Importance</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">ML Model · Step 5 — Feature Importance Bar Plot</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">#import libraries
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+importances = model.feature_importances_
+features = X.columns
+
+plt.figure(figsize=(8, 5))
+sns.barplot(x=importances, y=features)
+plt.title("Feature Importances")
+plt.xlabel("Importance")
+plt.ylabel("Feature")
+plt.tight_layout()
+plt.show()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="lab01.html">
+          <span class="page-link-dir">&larr; Previous Lab</span>
+          <span class="page-link-title">Lab Sheet 01 · Traditional vs. ML</span>
+        </a>
+        <a class="page-link next" href="lab03.html">
+          <span class="page-link-dir">Next Lab &rarr;</span>
+          <span class="page-link-title">Lab Sheet 03 · Linear Regression</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+

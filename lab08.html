@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 08 — Multi-Class Classification Using ANN | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill active" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#step-1">Step 1: Data Preparation</a></li>
+        <li><a href="#step-2">Step 2: Build ANN Model</a></li>
+        <li><a href="#step-4">Step 4: Model Training</a></li>
+        <li><a href="#step-5">Step 5: Model Evaluation</a></li>
+        <li><a href="#step-6">Step 6: Mitigating Overfitting</a></li>
+        <li><a href="#step-7">Step 7: Further</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 08 + Lecture 8 ANN</span>
+          <span class="snippet-count">5 Verbatim Code Blocks</span>
+        </div>
+        <h1>Multi-Class Classification Using Artificial Neural Networks (ANN)</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · Paired with verbatim Python code from <code>Lecture - 8 ANN.pdf</code></p>
+      </header>
+
+      <section id="objective" class="section-block">
+        <h2>Objective</h2>
+        <p>
+          Build a multi-class classification model using an Artificial Neural Network (ANN) with hidden layers on the
+          Iris dataset (3 classes: <code>0, 1, 2</code>). Train the initial model, check for overfitting by comparing
+          training vs. validation accuracy/loss, and apply techniques like Stratified K-Fold cross-validation,
+          Dropout, and Early Stopping to improve generalization.
+        </p>
+        <div class="callout callout-info">
+          <span class="callout-title">Code Source Note</span>
+          Lab Sheet 08 contains step-by-step instructions without embedded code blocks. The Python code blocks shown below
+          are taken <strong>verbatim</strong> from <code>Lecture - 8 ANN.pdf</code> (Slides 28, 38, 40, and 41) in lecture order.
+        </div>
+      </section>
+
+      <section id="step-1" class="section-block">
+        <h2>Step 1: Data Preparation</h2>
+
+        <h3>1. Load and explore the dataset with Pandas</h3>
+        <ul>
+          <li>Load the iris dataset available.</li>
+          <li>Check shape: (a) top 5 rows, (b) null values, (c) sum of null values, (d) descriptive statistics of the dataset.</li>
+          <li>Identify the number of classes in target column.</li>
+          <li>Identify if the classes are balanced or not.</li>
+        </ul>
+
+        <h3>2. Preprocessing</h3>
+        <ul>
+          <li>Scale numeric features using <code>StandardScaler</code>.</li>
+          <li>Display the first 5 rows and descriptive statistics of the scaled DataFrame to verify scaling.</li>
+        </ul>
+
+        <h3>3. Split dataset</h3>
+        <ul>
+          <li>Split the dataset into Train = 80%, Test = 20%.</li>
+          <li>Perform one-hot encoding to <code>y_train</code> and <code>y_test</code>.</li>
+        </ul>
+      </section>
+
+      <section id="step-2" class="section-block">
+        <h2>Step 2: Build ANN Model</h2>
+
+        <h3>4. Architecture</h3>
+        <ul>
+          <li>Define the ANN architecture using TensorFlow:
+            <ul>
+              <li>Shape of <strong>Input Layer</strong> = number of features.</li>
+              <li>Include <strong>2 Hidden Layers</strong> with 5 nodes and Activation Function as <strong>ReLU</strong> for each layer.</li>
+              <li>Set the <strong>Output Layer</strong> of size 3 to identify 3 classes and Activation Function as <strong>Softmax</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Lecture 8 · Slide 28 — Building a Simple Neural Network (TensorFlow / Keras)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# 4 -&gt; 5 -&gt; 1 MLP
+model = keras.Sequential([
+    layers.Input(shape=(4,)),           # Input layer: 4 features
+    layers.Dense(5, activation="relu"), # Hidden layer: 5 neurons (ReLU)
+    layers.Dense(1, activation="sigmoid") # Output layer: 1 neuron
+])</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Lecture 8 · Slide 28 — Building a Simple Neural Network (PyTorch)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import torch
+import torch.nn as nn
+
+# Define the model
+model = nn.Sequential(
+    nn.Linear(4, 5),  # Input layer: 4 features -&gt; Hidden layer: 5 neurons
+    nn.ReLU(),        # Hidden layer activation
+    nn.Linear(5, 1),  # Output layer: 1 neuron
+    nn.Sigmoid()      # Output activation (binary classification)
+)</code></pre>
+          </div>
+        </div>
+
+        <h3>5. Compile the model</h3>
+        <ul>
+          <li>Compile the model by setting:
+            <ul>
+              <li><strong>Optimizer</strong> = <code>"Adam"</code></li>
+              <li><strong>Loss</strong> = <code>"categorical_crossentropy"</code></li>
+              <li><strong>Metrics</strong> = <code>"accuracy"</code></li>
+            </ul>
+          </li>
+          <li>Get the model summary to identify the number of trainable and non-trainable parameter counts.</li>
+        </ul>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Lecture 8 · Slide 38 — Compile &amp; Model Summary (Keras)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# 4 -&gt; 5 -&gt; 1 MLP
+model = keras.Sequential([
+    layers.Input(shape=(4,)),           # Input layer: 4 features
+    layers.Dense(5, activation="relu"), # Hidden layer: 5 neurons (ReLU)
+    layers.Dense(1, activation="sigmoid") # Output layer: 1 neuron
+])
+
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+model.summary()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="step-4" class="section-block">
+        <h2>Step 4: Model Training</h2>
+
+        <h3>6. Train the model</h3>
+        <ul>
+          <li>Epochs = <code>50</code></li>
+          <li>Batch size = <code>10</code></li>
+          <li>Validation Split = <code>0.2</code></li>
+          <li>Verbose = <code>1</code></li>
+        </ul>
+
+        <h3>7. Plot training vs validation curves</h3>
+        <ul>
+          <li>Loss over epochs</li>
+          <li>Accuracy over epochs</li>
+        </ul>
+        <div class="callout callout-checkpoint">
+          <span class="callout-title">Checkpoint</span>
+          Look at the plots. Did the model overfit (val accuracy drops while train accuracy rises)?
+        </div>
+      </section>
+
+      <section id="step-5" class="section-block">
+        <h2>Step 5: Model Evaluation</h2>
+        <h3>8. Evaluate on test data</h3>
+        <h3>9. K-Fold Cross-Validation (Implementation)</h3>
+        <ul>
+          <li>Perform <strong>Stratified K-Fold (k=5)</strong> with ANN.</li>
+          <li>For each fold: train &rarr; evaluate &rarr; record metrics.</li>
+          <li>Compute <strong>average accuracy, precision, recall, F1</strong> across folds.</li>
+          <li><em>Discuss: How does cross-validation help detect overfitting?</em></li>
+        </ul>
+      </section>
+
+      <section id="step-6" class="section-block">
+        <h2>Step 6: Mitigating Overfitting</h2>
+
+        <h3>10. Technique 1: Reduce Model Complexity &amp; Add Dropout</h3>
+        <p>
+          Overfitting often occurs when the model is too complex (too many parameters) for the data size.
+          Redo Step 2, 3 and Step 4 by reducing the number of hidden layers and adding a dropout value of <code>0.2</code>,
+          then visualize Loss over epochs and Accuracy over epochs.
+        </p>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Lecture 8 · Slide 40 — How to Avoid Overfitting: Adding Dropouts</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# 4 -&gt; 8 -&gt; 8 -&gt; 1 with Dropout
+model = keras.Sequential([
+    layers.Input(shape=(4,)),           # Input layer: 4 features
+    layers.Dense(4, activation="relu"),
+    layers.Dropout(0.5),                # Drop 50% of units
+    layers.Dense(4, activation="relu"),
+    layers.Dropout(0.5),                # Drop 50% again
+    layers.Dense(1, activation="sigmoid") # Output layer: 1 neuron
+])
+
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+model.summary()</code></pre>
+          </div>
+        </div>
+
+        <h3>11. Technique 2: Early Stopping</h3>
+        <p>
+          Early Stopping monitors validation performance during training. If validation accuracy stops improving
+          (or validation loss increases), training halts before overfitting worsens.
+          <em>Discuss: Any other ways to mitigate overfitting?</em>
+        </p>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Lecture 8 · Slide 41 — How to Avoid Overfitting: Early Stopping</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# 4 -&gt; 4 -&gt; 4 -&gt; 1 with Dropout
+model = keras.Sequential([
+    layers.Input(shape=(4,)),
+    layers.Dense(4, activation="relu"),
+    layers.Dropout(0.5),
+    layers.Dense(4, activation="relu"),
+    layers.Dropout(0.5),
+    layers.Dense(1, activation="sigmoid")
+])
+
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+
+# --- Early Stopping ---
+early_stop = keras.callbacks.EarlyStopping(
+    monitor="val_loss",        # watch validation loss
+    patience=5,                # stop if no improvement for 5 epochs
+    mode="min",
+    restore_best_weights=True  # use the best model seen during training
+)
+
+model.summary()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="step-7" class="section-block">
+        <h2>Step 7: Further</h2>
+        <ul>
+          <li><strong>Early Stopping:</strong> Add <code>EarlyStopping</code> callback with <code>patience=5</code>.</li>
+          <li><strong>Hyperparameter Tuning:</strong> Try different optimizers (<code>SGD</code>, <code>RMSprop</code>).</li>
+          <li><strong>Class Imbalance Simulation:</strong> Remove some samples of one class, retrain, and analyze impact on precision/recall.</li>
+          <li><strong>Visualization:</strong> Use PCA or t-SNE to visualize embeddings learned by ANN.</li>
+        </ul>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="lab07.html">
+          <span class="page-link-dir">&larr; Previous Lab</span>
+          <span class="page-link-title">Lab Sheet 07 · Building an ANN</span>
+        </a>
+        <a class="page-link next" href="index.html">
+          <span class="page-link-dir">Back to Hub &rarr;</span>
+          <span class="page-link-title">All Lab Sheets</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+

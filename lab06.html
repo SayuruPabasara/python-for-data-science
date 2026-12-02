@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 06 — Unsupervised Learning: Clustering | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill active" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#overview">Objectives &amp; Dataset</a></li>
+        <li><a href="#task-1">Task 1 — K-Means Clustering</a></li>
+        <li><a class="toc-sub" href="#step-3">3. Select Features</a></li>
+        <li><a class="toc-sub" href="#step-5">5–8. Fit &amp; Visualize K-Means</a></li>
+        <li><a class="toc-sub" href="#step-9">9–11. WCSS &amp; Elbow Method</a></li>
+        <li><a href="#task-2">Task 2 — Hierarchical Clustering</a></li>
+        <li><a class="toc-sub" href="#step-15">15. Dendrogram</a></li>
+        <li><a class="toc-sub" href="#step-16">16–20. Agglomerative &amp; Compare</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 06</span>
+          <span class="snippet-count">13 Verbatim Code Blocks</span>
+        </div>
+        <h1>Unsupervised Learning — K-Means &amp; Hierarchical Clustering</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · IT2011 Artificial Intelligence and Machine Learning</p>
+      </header>
+
+      <section id="overview" class="section-block">
+        <h2>Learning Objectives &amp; Dataset</h2>
+        <ul>
+          <li>Implement K-Means clustering to group data points based on similarity in feature space.</li>
+          <li>Apply Hierarchical Clustering to identify data groupings and visualize the clustering process using a dendrogram.</li>
+          <li>Evaluate clustering performance using the Elbow Method to determine the optimal number of clusters.</li>
+          <li>Gain hands-on experience with Python libraries such as pandas, scikit-learn, matplotlib, and scipy.</li>
+        </ul>
+        <div class="callout callout-info">
+          <span class="callout-title">Dataset</span>
+          <strong>Source:</strong> Iris dataset (<code>from sklearn.datasets import load_iris</code>)<br />
+          <strong>Description:</strong> 150 samples of iris flowers, each described by four features (cm): sepal length, sepal width, petal length, petal width.
+        </div>
+      </section>
+
+      <section id="task-1" class="section-block">
+        <h2>Task 1 – K-Means Clustering</h2>
+
+        <h3>1. Import the necessary Python libraries for K-Means clustering</h3>
+        <p>Import libraries for data handling (<code>pandas</code>), clustering (<code>KMeans</code>), visualization (<code>matplotlib</code>), and dataset loading (<code>from sklearn.datasets import load_iris</code>).</p>
+
+        <h3>2. Load a dataset using pandas and display its first five rows</h3>
+        <p>Load the Iris dataset into a pandas DataFrame and preview the first few rows to understand the data structure.</p>
+
+        <h3 id="step-3">3. Select the relevant features for clustering</h3>
+        <p>Choose a subset of features (e.g., sepal length and sepal width) to simplify visualization to 2D.</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 3 · Select Features</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">features = df[['sepal length (cm)', 'sepal width (cm)']]</code></pre>
+          </div>
+        </div>
+
+        <h3>4. Visualize the dataset using a scatter plot</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 4 · Dataset Scatter Plot</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.scatter(features['sepal length (cm)'], features['sepal width (cm)'])
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('Dataset Scatter Plot')
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3 id="step-5">5. Create and fit a K-Means clustering model with a chosen number of clusters</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 5 · Fit K-Means Model (n_clusters=3)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">kmeans = KMeans(n_clusters=3, random_state=42)
+kmeans.fit(features)</code></pre>
+          </div>
+        </div>
+
+        <h3>6. Retrieve the cluster labels assigned to each data point</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 6 · Retrieve Cluster Labels</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">labels = kmeans.labels_
+print(labels)</code></pre>
+          </div>
+        </div>
+
+        <h3>7. Add these cluster labels as a new column to the dataset</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 7 · Append Cluster Column</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">df['cluster'] = labels
+print(df.head())</code></pre>
+          </div>
+        </div>
+
+        <h3>8. Visualize the clusters and their centroids using a scatter plot</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8 · Plot K-Means Clusters &amp; Centroids</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.scatter(features['sepal length (cm)'], features['sepal width (cm)'], c=labels, cmap='viridis')
+centroids = kmeans.cluster_centers_
+plt.scatter(centroids[:, 0], centroids[:, 1], marker='X', s=200, c='red', label='Centroids')
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('K-Means Clusters and Centroids')
+plt.legend()
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3 id="step-9">9. Calculate the Within-Cluster Sum of Squares (WCSS) for different numbers of clusters</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 9 · Compute WCSS (1 to 10 Clusters)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">wcss = []
+for i in range(1, 11):
+    kmeans = KMeans(n_clusters=i, random_state=42)
+    kmeans.fit(features)
+    wcss.append(kmeans.inertia_)
+print(wcss)</code></pre>
+          </div>
+        </div>
+
+        <h3>10. Use the Elbow Method to determine the optimal number of clusters</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 10 · Elbow Method Plot</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.plot(range(1, 11), wcss, marker='o')
+plt.xlabel('Number of Clusters')
+plt.ylabel('WCSS')
+plt.title('Elbow Method for Optimal Clusters')
+plt.show()
+# Inspect the plot; the elbow is often at 3 for this dataset.</code></pre>
+          </div>
+        </div>
+
+        <h3>11. Re-train the K-Means model with the optimal number of clusters and plot the final clusters</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11 · Refit with Optimal K &amp; Plot Final Clusters</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">optimal_k = 3  # Adjust based on elbow plot
+kmeans_optimal = KMeans(n_clusters=optimal_k, random_state=42)
+kmeans_optimal.fit(features)
+labels_optimal = kmeans_optimal.labels_
+df['optimal_cluster'] = labels_optimal
+
+plt.scatter(features['sepal length (cm)'], features['sepal width (cm)'], c=labels_optimal, cmap='viridis')
+centroids_optimal = kmeans_optimal.cluster_centers_
+plt.scatter(centroids_optimal[:, 0], centroids_optimal[:, 1], marker='X', s=200, c='red', label='Centroids')
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('Final K-Means Clusters')
+plt.legend()
+plt.show()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-2" class="section-block">
+        <h2>Task 2 – Hierarchical Clustering</h2>
+
+        <h3>12. Import the required Python libraries for hierarchical clustering and visualization</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 12 · Import AgglomerativeClustering &amp; SciPy Hierarchy</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.cluster import AgglomerativeClustering
+from scipy.cluster.hierarchy import dendrogram, linkage</code></pre>
+          </div>
+        </div>
+
+        <h3>13. Load the dataset using pandas and display its first few rows</h3>
+        <p>Load the Iris dataset as a DataFrame and preview it.</p>
+
+        <h3>14. Select the relevant features for clustering</h3>
+        <p>Choose a subset of features (e.g., sepal length and sepal width) for clustering.</p>
+
+        <h3 id="step-15">15. Plot a dendrogram to visualize the hierarchical clustering process</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 15 · Ward Linkage Dendrogram</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">linked = linkage(features, method='ward')
+plt.figure(figsize=(10, 7))
+dendrogram(linked, orientation='top', distance_sort='descending', show_leaf_counts=True)
+plt.title('Dendrogram for Hierarchical Clustering')
+plt.show()
+# Use the dendrogram to estimate the number of clusters
+# (e.g., cut at a suitable height: suggesting 3 clusters ).</code></pre>
+          </div>
+        </div>
+
+        <h3 id="step-16">16. Perform Agglomerative Hierarchical Clustering with a chosen number of clusters</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 16 · Fit AgglomerativeClustering</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">hc = AgglomerativeClustering(n_clusters=3, linkage='ward')
+hc.fit(features)</code></pre>
+          </div>
+        </div>
+
+        <h3>17. Retrieve the cluster labels assigned to each data point</h3>
+        <p>Extract the cluster assignments from the fitted model for each data point. (Similar to step 6 in Task 1.)</p>
+
+        <h3>18. Add the hierarchical cluster labels as a new column to the dataset</h3>
+        <p>Append the hierarchical labels to the DataFrame for reference. (Similar to step 7 in Task 1.)</p>
+
+        <h3>19. Visualize the resulting clusters with different colors on a scatter plot</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19 · Plot Hierarchical Clustering Results</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.scatter(features['sepal length (cm)'], features['sepal width (cm)'], c=hc_labels, cmap='viridis')
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('Hierarchical Clustering Results')
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>20. Compare the clusters obtained from hierarchical clustering with those from K-Means</h3>
+        <div class="callout">
+          <span class="callout-title">Analysis</span>
+          Visualize both clustering results side-by-side to compare label assignments between K-Means and Hierarchical methods.
+          Compare cluster shapes, boundaries, compactness, handling of outliers, and overall structure to conclude which method
+          is more suitable for this dataset and why.
+        </div>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="lab04.html">
+          <span class="page-link-dir">&larr; Previous Lab</span>
+          <span class="page-link-title">Lab Sheet 04 · Classification Models</span>
+        </a>
+        <a class="page-link next" href="lab07.html">
+          <span class="page-link-dir">Next Lab &rarr;</span>
+          <span class="page-link-title">Lab Sheet 07 · Building an ANN</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 04 — Supervised Learning II: Classification Models | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill active" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#overview">Objectives &amp; Dataset</a></li>
+        <li><a href="#task-1">Task 1: Dataset Preparation</a></li>
+        <li><a href="#task-2a">Task 2A: Logistic Regression</a></li>
+        <li><a href="#task-2b">Task 2B: K-Nearest Neighbors</a></li>
+        <li><a href="#task-2c">Task 2C: Support Vector Machines</a></li>
+        <li><a href="#task-2d">Task 2D: Decision Trees</a></li>
+        <li><a href="#question">Analysis Question</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 04</span>
+          <span class="snippet-count">33 Verbatim Code Blocks</span>
+        </div>
+        <h1>Supervised Learning II — Binary Classification Models</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · Logistic Regression, KNN, SVM &amp; Decision Trees</p>
+      </header>
+
+      <section id="overview" class="section-block">
+        <h2>Learning Objectives &amp; Dataset</h2>
+        <ol>
+          <li>Implement and evaluate classification models (Logistic Regression, K-Nearest Neighbors, Support Vector Machines, and Decision Trees) using scikit-learn to predict binary outcomes.</li>
+          <li>Visualize model predictions, decision boundaries, and performance metrics to understand how each algorithm separates classes.</li>
+        </ol>
+        <div class="callout callout-info">
+          <span class="callout-title">Dataset</span>
+          <strong>Source:</strong> <code>sklearn.datasets.load_breast_cancer()</code><br />
+          <strong>Description:</strong> 569 samples, 30 numerical features (e.g., mean radius, texture), binary target (<code>0</code>: malignant, <code>1</code>: benign).
+        </div>
+      </section>
+
+      <section id="task-1" class="section-block">
+        <h2>Task 1: Dataset Preparation</h2>
+
+        <h3>Step 1: Import Libraries</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 1 · Import Libraries</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import warnings
+warnings.filterwarnings('ignore')
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_breast_cancer
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 2: Load the Dataset</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 2 · Load Breast Cancer Dataset</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">data = load_breast_cancer()
+X = pd.DataFrame(data.data, columns=data.feature_names)
+y = pd.Series(data.target)</code></pre>
+          </div>
+        </div>
+        <ul>
+          <li>Print dataset shape (rows, columns).</li>
+          <li>Print feature names and target names (malignant, benign).</li>
+          <li>Visualize the top 5 rows of features and target.</li>
+        </ul>
+
+        <h3>Step 3: Preprocess the dataset</h3>
+        <ul>
+          <li>Check for missing values and handle them if present by dropping rows.</li>
+          <li>Scale features using <code>StandardScaler</code> to standardize.</li>
+          <li>Display the top 5 rows of scaled features.</li>
+        </ul>
+
+        <h3>Step 4: Explore Data</h3>
+        <p>Plot class distribution to show malignant vs. benign proportions:</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 4a · EDA: Class Distribution</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># EDA: Class distribution
+print("\nClass distribution (0: malignant, 1: benign):")
+print(y.value_counts(normalize=True))
+plt.figure(figsize=(6, 4))
+sns.countplot(x=y)
+plt.title("Class Distribution (0: Malignant, 1: Benign)")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <p>Create a correlation heatmap for all features and target:</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 4b · EDA: Correlation Heatmap</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># EDA: Correlation heatmap
+data_temp = X.copy()
+data_temp['Target'] = y
+corr_matrix = data_temp.corr()
+plt.figure(figsize=(10, 8))
+sns.heatmap(corr_matrix, annot=False, cmap='coolwarm', square=True)
+plt.title("Correlation Heatmap")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 5: Split the Data in to training and testing</h3>
+        <ul>
+          <li>Split data into 80% training and 20% testing sets with <code>random_state=42</code>.</li>
+          <li>Print the number of training and testing samples.</li>
+        </ul>
+      </section>
+
+      <section id="task-2a" class="section-block">
+        <h2>Task 2A: Logistic Regression</h2>
+
+        <h3>Step 6: Train Logistic Regression Model</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 6 · Train Logistic Regression</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.linear_model import LogisticRegression
+model_lr = LogisticRegression(random_state=42)
+model_lr.fit(X_train, y_train)
+print("Coefficients:", model_lr.coef_)
+print("Intercept:", model_lr.intercept_)</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 7: Evaluate Model Performance</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 7 · Logistic Regression Evaluation Metrics</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+                             confusion_matrix, roc_auc_score, roc_curve)
+y_pred_lr = model_lr.predict(X_test)
+print("Logistic Regression Evaluation Metrics:")
+print(f"Accuracy: {accuracy_score(y_test, y_pred_lr):.2f}")
+print(f"Precision: {precision_score(y_test, y_pred_lr):.2f}")
+print(f"Recall: {recall_score(y_test, y_pred_lr):.2f}")
+print(f"F1 Score: {f1_score(y_test, y_pred_lr):.2f}")
+print(f"ROC AUC: {roc_auc_score(y_test, model_lr.predict_proba(X_test)[:, 1]):.2f}")</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 8: Visualize Predictions</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8a · Reduce Dimensionality with PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.decomposition import PCA
+
+# Section 1: Reduce Dimensionality with PCA
+pca = PCA(n_components=2)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8b · Fit Logistic Regression on 2D PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model_lr_pca = LogisticRegression().fit(X_train_pca, y_train)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8c · Decision Boundary Mesh Grid</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">x_min, x_max = X_test_pca[:, 0].min() - 1, X_test_pca[:, 0].max() + 1
+y_min, y_max = X_test_pca[:, 1].min() - 1, X_test_pca[:, 1].max() + 1
+xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1), np.arange(y_min, y_max, 0.1))
+Z = model_lr_pca.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8d · Plot Decision Boundary</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.figure(figsize=(6, 4))
+plt.contourf(xx, yy, Z, alpha=0.3, cmap='coolwarm')
+plt.scatter(X_test_pca[:, 0], X_test_pca[:, 1], c=y_test, cmap='coolwarm', edgecolors='k')
+plt.title("Logistic Regression Decision Boundary (PCA)")
+plt.xlabel("PCA Component 1")
+plt.ylabel("PCA Component 2")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 8e · Plot Confusion Matrix</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">cm = confusion_matrix(y_test, y_pred_lr)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=data.target_names)
+disp.plot(cmap=plt.cm.plasma)
+plt.title("Confusion Matrix")
+plt.show()</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-2b" class="section-block">
+        <h2>Task 2B: K-Nearest Neighbors (KNN)</h2>
+
+        <h3>Step 9: Train KNN Model</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 9 · Train KNN Classifier (K=5)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.neighbors import KNeighborsClassifier
+model_knn = KNeighborsClassifier(n_neighbors=5)
+model_knn.fit(X_train, y_train)</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 10: Evaluate Model Performance</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 10 · KNN Evaluation Metrics</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">y_pred_knn = model_knn.predict(X_test)
+print("\nKNN Metrics:")
+print(f"Accuracy: {accuracy_score(y_test, y_pred_knn):.2f}")
+print(f"Precision: {precision_score(y_test, y_pred_knn):.2f}")
+print(f"Recall: {recall_score(y_test, y_pred_knn):.2f}")
+print(f"F1 Score: {f1_score(y_test, y_pred_knn):.2f}")
+print(f"ROC AUC: {roc_auc_score(y_test, model_knn.predict_proba(X_test)[:, 1]):.2f}")</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 11: Visualize Predictions</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11a · Reduce to 2D with PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">pca = PCA(n_components=2)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11b · Fit KNN on 2D PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model_knn_pca = KNeighborsClassifier(n_neighbors=5).fit(X_train_pca, y_train)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11c · KNN Mesh Grid</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">x_min, x_max = X_test_pca[:, 0].min() - 1, X_test_pca[:, 0].max() + 1
+y_min, y_max = X_test_pca[:, 1].min() - 1, X_test_pca[:, 1].max() + 1
+xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1), np.arange(y_min, y_max, 0.1))
+Z = model_knn_pca.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11d · Plot KNN Decision Boundary</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.figure(figsize=(6, 4))
+plt.contourf(xx, yy, Z, alpha=0.3, cmap='coolwarm')
+plt.scatter(X_test_pca[:, 0], X_test_pca[:, 1], c=y_test, cmap='coolwarm', edgecolors='k')
+plt.title("KNN Decision Boundary (PCA, K=5)")
+plt.xlabel("PCA Component 1")
+plt.ylabel("PCA Component 2")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 11e · Plot KNN Confusion Matrix</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">cm = confusion_matrix(y_test, y_pred_knn)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=data.target_names)
+disp.plot(cmap=plt.cm.plasma)
+plt.title("Confusion Matrix")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 12: Experiment with different K values</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 12 · Loop over K Values (1, 5, 10)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">for k in [1, 5, 10]:
+    model_knn = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
+    y_pred_knn = model_knn.predict(X_test)
+    print(f"KNN (K={k}) Metrics:")
+    print(f"Accuracy: {accuracy_score(y_test, y_pred_knn):.2f}, F1: {f1_score(y_test, y_pred_knn):.2f}")</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-2c" class="section-block">
+        <h2>Task 2C: Support Vector Machines (SVM)</h2>
+
+        <h3>Step 13: Train SVM Model</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 13 · Train Linear &amp; RBF SVM Models</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.svm import SVC
+for kernel in ['linear', 'rbf']:
+    model_svm = SVC(kernel=kernel, probability=True, random_state=42)
+    model_svm.fit(X_train, y_train)
+    print(f"\n SVM ({kernel}) Support Vectors:", len(model_svm.support_vectors_))</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 14: Evaluate Model Performance</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 14 · SVM Metrics &amp; Confusion Matrices</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">for kernel in ['linear', 'rbf']:
+    model_svm = SVC(kernel=kernel, probability=True, random_state=42).fit(X_train, y_train)
+    y_pred_svm = model_svm.predict(X_test)
+    print(f"\nSVM ({kernel}) Metrics:")
+    print(f"Accuracy: {accuracy_score(y_test, y_pred_svm):.2f}")
+    print(f"Precision: {precision_score(y_test, y_pred_svm):.2f}")
+    print(f"Recall: {recall_score(y_test, y_pred_svm):.2f}")
+    print(f"F1 Score: {f1_score(y_test, y_pred_svm):.2f}")
+    print(f"ROC AUC: {roc_auc_score(y_test, model_svm.predict_proba(X_test)[:, 1]):.2f}")
+
+    cm = confusion_matrix(y_test, y_pred_svm)
+    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=data.target_names)
+    disp.plot(cmap=plt.cm.plasma)
+    plt.title("Confusion Matrix")
+    plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 15: Visualize Predictions</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 15a · Reduce to 2D with PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">pca = PCA(n_components=2)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 15b · SVM Decision Boundaries (PCA)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">for kernel in ['linear', 'rbf']:
+
+    model_svm_pca = SVC(kernel=kernel).fit(X_train_pca, y_train)
+
+    x_min, x_max = X_test_pca[:, 0].min() - 1, X_test_pca[:, 0].max() + 1
+    y_min, y_max = X_test_pca[:, 1].min() - 1, X_test_pca[:, 1].max() + 1
+    xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1), np.arange(y_min, y_max, 0.1))
+    Z = model_svm_pca.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
+
+    plt.figure(figsize=(6, 4))
+    plt.contourf(xx, yy, Z, alpha=0.3, cmap='coolwarm')
+    plt.scatter(X_test_pca[:, 0], X_test_pca[:, 1], c=y_test, cmap='coolwarm', edgecolors='k')
+    plt.title(f"SVM Decision Boundary ({kernel}, PCA)")
+    plt.xlabel("PCA Component 1")
+    plt.ylabel("PCA Component 2")
+    plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 16: Experiment with Parameters and Analyze Behavior</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 16 · Regularization Parameter C (0.1, 1, 10)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">for C in [0.1, 1, 10]:
+    model_svm = SVC(kernel='rbf', C=C, probability=True, random_state=42).fit(X_train, y_train)
+    y_pred_svm = model_svm.predict(X_test)
+    print(f"SVM (RBF, C={C}) Metrics:")
+    print(f"Accuracy: {accuracy_score(y_test, y_pred_svm):.2f}, F1: {f1_score(y_test, y_pred_svm):.2f}")</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-2d" class="section-block">
+        <h2>Task 2D: Decision Trees</h2>
+
+        <h3>Step 17: Train Decision Tree Model</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 17 · Train DecisionTreeClassifier</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.tree import DecisionTreeClassifier
+model_dt = DecisionTreeClassifier(random_state=42)
+model_dt.fit(X_train, y_train)
+print("\nTree Depth:", model_dt.get_depth())
+print("Feature Importance:", pd.Series(model_dt.feature_importances_, index=X.columns))</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 18: Evaluate Model Performance</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 18 · Decision Tree Metrics</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">y_pred_dt = model_dt.predict(X_test)
+print("\nDecision Tree Metrics:")
+print(f"Accuracy: {accuracy_score(y_test, y_pred_dt):.2f}")
+print(f"Precision: {precision_score(y_test, y_pred_dt):.2f}")
+print(f"Recall: {recall_score(y_test, y_pred_dt):.2f}")
+print(f"F1 Score: {f1_score(y_test, y_pred_dt):.2f}")
+print(f"ROC AUC: {roc_auc_score(y_test, model_dt.predict_proba(X_test)[:, 1]):.2f}")</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 19: Visualize Predictions</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19a · Plot Decision Tree Structure</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">from sklearn.tree import plot_tree
+plt.figure(figsize=(12, 8))
+plot_tree(model_dt, feature_names=X.columns,
+          class_names=['malignant', 'benign'],
+          filled=True)
+plt.title("Decision Tree Structure")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19b · Reduce to 2D with PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">pca = PCA(n_components=2)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19c · Fit Decision Tree on 2D PCA</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">model_dt_pca = DecisionTreeClassifier(random_state=42).fit(X_train_pca, y_train)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19d · Decision Tree Mesh Grid</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">x_min, x_max = X_test_pca[:, 0].min() - 1, X_test_pca[:, 0].max() + 1
+y_min, y_max = X_test_pca[:, 1].min() - 1, X_test_pca[:, 1].max() + 1
+xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1), np.arange(y_min, y_max, 0.1))
+Z = model_dt_pca.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19e · Plot Decision Tree Decision Boundary</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">plt.figure(figsize=(6, 4))
+plt.contourf(xx, yy, Z, alpha=0.3, cmap='coolwarm')
+plt.scatter(X_test_pca[:, 0], X_test_pca[:, 1], c=y_test, cmap='coolwarm', edgecolors='k')
+plt.title("Decision Tree Decision Boundary (PCA)")
+plt.xlabel("PCA Component 1")
+plt.ylabel("PCA Component 2")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 19f · Plot Decision Tree Confusion Matrix</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">cm = confusion_matrix(y_test, y_pred_dt)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=data.target_names)
+disp.plot(cmap=plt.cm.plasma)
+plt.title("Confusion Matrix")
+plt.show()</code></pre>
+          </div>
+        </div>
+
+        <h3>Step 20: Experiment with Parameters and Analyze Behavior</h3>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Step 20 · Experiment with max_depth (1, 3, 10)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">for depth in [1, 3, 10]:
+    model_dt = DecisionTreeClassifier(max_depth=depth, random_state=42).fit(X_train, y_train)
+    y_pred_dt = model_dt.predict(X_test)
+    print(f"Decision Tree (max_depth={depth}) Metrics:")
+    print(f"Accuracy:{accuracy_score(y_test, y_pred_dt):.2f},F1: {f1_score(y_test, y_pred_dt):.2f}")</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="question" class="section-block">
+        <h2>Question</h2>
+        <div class="callout">
+          <span class="callout-title">Comparative Analysis</span>
+          Analyze the performance matrices accuracy, F1 score, ROC AUC and suitability of Logistic Regression, KNN, SVM,
+          and Decision Trees for the breast cancer dataset, considering class imbalance and separability. Evaluate which
+          model is best for this binary classification task, explaining why based on generalization and overfitting risks.
+          Recommend one improvement for the weakest model.
+        </div>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="lab03.html">
+          <span class="page-link-dir">&larr; Previous Lab</span>
+          <span class="page-link-title">Lab Sheet 03 · Linear Regression</span>
+        </a>
+        <a class="page-link next" href="lab06.html">
+          <span class="page-link-dir">Next Lab &rarr;</span>
+          <span class="page-link-title">Lab Sheet 06 · Unsupervised Learning</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+

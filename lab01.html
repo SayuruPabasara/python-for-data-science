@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Sheet 01 — Traditional Programming vs. ML &amp; Prompt Engineering | IT2011</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>&larr; All Labs</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Lab sheets">
+        <a class="lab-pill active" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <button id="mobile-toc-toggle" class="mobile-toc-toggle" type="button" aria-expanded="false">
+      <span>On this page</span>
+      <span>&#9662;</span>
+    </button>
+
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#objectives">Learning Objectives</a></li>
+        <li><a href="#traditional-vs-ml">Traditional Programming vs. ML</a></li>
+        <li><a href="#prompt-engineering">Prompt Engineering</a></li>
+        <li><a href="#exercise-part1">Exercise — Part 1: Rule vs. ML</a></li>
+        <li><a class="toc-sub" href="#task-1a">Task 1A – Rule-Based</a></li>
+        <li><a class="toc-sub" href="#task-1b">Task 1B – ML Classification</a></li>
+        <li><a href="#exercise-part2">Exercise — Part 2: Generative AI</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <header class="lab-banner">
+        <div class="lab-meta-row">
+          <span class="lab-num-badge">Lab Sheet 01</span>
+          <span class="snippet-count">3 Verbatim Code Blocks</span>
+        </div>
+        <h1>Traditional Programming vs. Machine Learning &amp; Prompt Engineering</h1>
+        <p class="subtitle">SLIIT Faculty of Computing · Year 2 Semester 1 (2026) · IT2011 Artificial Intelligence and Machine Learning</p>
+      </header>
+
+      <section id="objectives" class="section-block">
+        <h2>Learning Objectives</h2>
+        <ol>
+          <li>
+            Understand the difference between traditional programming and machine learning approaches.
+            <ul>
+              <li>Develop and implement a rule-based program.</li>
+              <li>Build, train, and assess a basic machine learning model.</li>
+            </ul>
+          </li>
+          <li>Investigate Generative AI concepts and practice prompt engineering.</li>
+        </ol>
+        <h3>Introduction</h3>
+        <p>
+          This lab introduces Artificial Intelligence (AI) and Machine Learning (ML) through practical exercises.
+          It covers traditional programming, its limitations, how ML overcomes these challenges, essential tools
+          and techniques used in ML programming and the basics of prompt engineering.
+        </p>
+      </section>
+
+      <section id="traditional-vs-ml" class="section-block">
+        <h2>Traditional Programming vs. Machine Learning</h2>
+        <p>
+          <strong>Traditional programming</strong> involves writing <strong>explicit rules</strong> to process inputs and produce outputs.
+          A programmer defines precise instructions for the computer to follow. For example, to determine if a student's
+          grade is a pass or fail based on a score (passing if 50 or above), a rule checks the score against this threshold.
+        </p>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Example 1 · Rule-Based Pass/Fail Program (Page 1)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># Program to check if a student passes or fails based on score
+score = int(input("Enter the student's score (0-100): ")) # Convert user input to integer
+if score &gt;= 50: # Check if score is 50 or higher
+    print("Pass") # Output for passing score
+else:
+    print("Fail") # Output for failing score</code></pre>
+          </div>
+        </div>
+
+        <p>
+          This approach is effective for simple, well-defined problems but struggles with complex tasks where rules are hard
+          to define — such as recognizing faces in photos, classifying emails as spam, or predicting weather patterns.
+        </p>
+        <p>
+          <strong>Machine Learning (ML)</strong> addresses these limitations by allowing computers to learn patterns from data
+          without explicit rules. Below is an example of an ML program to classify student grades as pass or fail using a
+          Logistic Regression model, showing how ML learns from data:
+        </p>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Example 2 · ML Pass/Fail Classification with Logistic Regression (Page 2)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python"># ML program to classify student grades as pass or fail
+import numpy as np # Library for numerical operations
+from sklearn.linear_model import LogisticRegression # Import Logistic Regression model
+
+# Generate sample data: scores and pass/fail labels (0 for fail, 1 for pass)
+X = np.array([[i] for i in range(0, 101, 5)]) # Scores from 0 to 100 in steps of 5
+y = np.array([1 if i &gt;= 50 else 0 for i in range(0, 101, 5)]) # Labels: 1 for pass, 0 for fail
+
+# Create and train the model
+model = LogisticRegression() # Initialize Logistic Regression model
+model.fit(X, y) # Train model on data (X: scores, y: labels)
+
+# Predict for a new score
+test_score = [[75]] # Test input
+prediction = model.predict(test_score) # Predict label
+print(f"Score 75 is {'Pass' if prediction[0] == 1 else 'Fail'}") # Output result</code></pre>
+          </div>
+        </div>
+
+        <ul>
+          <li><code>numpy</code> (imported as <code>np</code>) manages arrays and numerical operations, essential for ML data processing.</li>
+          <li><code>sklearn.linear_model.LogisticRegression</code> provides the Logistic Regression model, a classifier for binary tasks like pass/fail classification.</li>
+          <li>The <code>fit</code> method trains the model by identifying patterns in the data, using <code>X</code> (input scores) and <code>y</code> (labels).</li>
+          <li>The <code>predict</code> method applies learned patterns to new inputs for classification.</li>
+          <li>Key Python ML libraries include <em>scikit-learn</em>, <em>pandas</em>, and <em>numpy</em>.</li>
+        </ul>
+      </section>
+
+      <section id="prompt-engineering" class="section-block">
+        <h2>Prompt Engineering</h2>
+        <p>
+          <strong>Prompt engineering</strong> involves designing and refining input prompts to guide generative AI models,
+          such as ChatGPT or Gemini, to produce desired outputs like text or images. The quality of a response depends on:
+        </p>
+        <ul>
+          <li><strong>Clarity</strong> (using precise language to avoid ambiguity)</li>
+          <li><strong>Specificity</strong> (defining the task or context clearly)</li>
+          <li><strong>Tone</strong> (specifying formal or informal style)</li>
+          <li><strong>Constraints</strong> (setting limits like length or format)</li>
+        </ul>
+        <div class="callout callout-info">
+          <span class="callout-title">Example</span>
+          A vague prompt like <em>“Write about technology”</em> may produce a general response, while a specific prompt like
+          <em>“Write a 5-line poem about technology in education for high school students”</em> generates a focused, relevant output.
+        </div>
+      </section>
+
+      <section id="exercise-part1" class="section-block">
+        <h2>Exercise — Part 1: Traditional Programming vs AI/ML</h2>
+
+        <h3 id="task-1a">Task 1A – Rule-Based Programming</h3>
+        <ul>
+          <li>Write a Python program to check if a number is even or odd.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">Deliverables</span>
+          <ul>
+            <li>Screenshot of your code and output.</li>
+            <li>Explain the limitations of this approach.</li>
+          </ul>
+        </div>
+
+        <h3 id="task-1b">Task 1B – ML-Based Classification</h3>
+        <ul>
+          <li>Use the below code to simulate ML-based even/odd classification.</li>
+        </ul>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Task 1B · ML-Based Even/Odd Classification (Page 4)</span>
+            <div class="code-actions">
+              <span class="lang-badge">Python</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="code-body">
+<pre><code class="language-python">import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+# Creating a dataset
+data = {
+    "value": [1, 2, 3, 4, 5, 6, 7, 8],
+    "label": [1, 0, 1, 0, 1, 0, 1, 0] # 1=Odd, 0=Even
+}
+df = pd.DataFrame(data)
+
+# Separate input (X) and output (y)
+X = df[["value"]]
+y = df["label"]
+
+# Train the model
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+# Predict
+test_values = pd.DataFrame({"value": [10, 11, 13]})
+print("Predicted labels (1=Odd, 0=Even):")
+print(model.predict(test_values))</code></pre>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Deliverables</span>
+          <ul>
+            <li>Paste output.</li>
+            <li>Explain the difference from rule-based logic.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="exercise-part2" class="section-block">
+        <h2>Exercise — Part 2: Generative AI and Prompt Engineering</h2>
+        <ul>
+          <li>
+            Use ChatGPT or Gemini to generate:
+            <ul>
+              <li>A short story or poem</li>
+              <li>An AI-generated image</li>
+            </ul>
+          </li>
+          <li>
+            Try prompts like:
+            <ul>
+              <li>Write a short 5-line poem about Artificial Intelligence in schools.</li>
+              <li>Describe a futuristic classroom in 2035 using vivid imagery.</li>
+              <li>“What are the ethical concerns of AI in Education?”</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">Deliverables</span>
+          <ul>
+            <li>Paste 2 generated outputs.</li>
+            <li>Reflect on how prompt quality affects output.</li>
+          </ul>
+        </div>
+        <h3>Optional – Prompt Engineering</h3>
+        <ul>
+          <li>Prompt: <em>Explain artificial intelligence.</em></li>
+          <li>Prompt: <em>Explain AI to a 7-year-old using cartoon characters.</em></li>
+          <li><strong>Deliverable:</strong> Compare the two outputs.</li>
+        </ul>
+      </section>
+
+      <nav class="lab-pagination" aria-label="Lab pagination">
+        <a class="page-link" href="index.html">
+          <span class="page-link-dir">&larr; Back to Hub</span>
+          <span class="page-link-title">All Lab Sheets</span>
+        </a>
+        <a class="page-link next" href="lab02.html">
+          <span class="page-link-dir">Next Lab &rarr;</span>
+          <span class="page-link-title">Lab Sheet 02 · EDA &amp; ML Pipeline</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026)
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
+
