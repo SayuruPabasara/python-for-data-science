@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT2011 · Python for AI &amp; Machine Learning — Lab Sheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT2011</span>
+        <span>Python for AI &amp; ML</span>
+      </a>
+      <nav class="lab-switcher" aria-label="Quick lab navigation">
+        <a class="lab-pill" href="lab01.html">Lab 01</a>
+        <a class="lab-pill" href="lab02.html">Lab 02</a>
+        <a class="lab-pill" href="lab03.html">Lab 03</a>
+        <a class="lab-pill" href="lab04.html">Lab 04</a>
+        <a class="lab-pill" href="lab06.html">Lab 06</a>
+        <a class="lab-pill" href="lab07.html">Lab 07</a>
+        <a class="lab-pill" href="lab08.html">Lab 08</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section class="hero">
+      <div class="hero-eyebrow">SLIIT Faculty of Computing · Year 2 Semester 1 (2026)</div>
+      <h1>IT2011 — Artificial Intelligence &amp; Machine Learning</h1>
+      <p>
+        Organized, copy-ready Python code reference matching every lab sheet (and Lecture 8 ANN notes) in exact sequence.
+        All Python snippets are preserved verbatim from the university lab sheets.
+      </p>
+      <div class="hero-stats">
+        <span class="stat-pill">7 Lab Pages</span>
+        <span class="stat-pill">100 Verbatim Code Blocks</span>
+        <span class="stat-pill">One-Click Copy</span>
+        <span class="stat-pill">Offline &amp; Print Ready</span>
+      </div>
+      <div class="search-bar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="lab-search"
+          class="search-input"
+          type="search"
+          placeholder="Filter labs by topic, algorithm, or library (e.g., SVM, KMeans, TensorFlow, IQR)..."
+          aria-label="Filter lab sheets"
+        />
+      </div>
+    </section>
+
+    <section class="lab-grid" aria-label="Lab sheets">
+      <a class="lab-card" href="lab01.html" data-search="lab 01 traditional programming machine learning logistic regression decision tree prompt engineering generative ai numpy pandas sklearn">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 01</span>
+          <span class="snippet-count">3 code blocks</span>
+        </div>
+        <h2>Traditional Programming vs. ML &amp; Prompt Engineering</h2>
+        <p>Compare explicit rule-based Python logic with Logistic Regression and Decision Tree classifiers, plus Generative AI prompt engineering exercises.</p>
+        <div class="tag-list">
+          <span class="tag">numpy</span>
+          <span class="tag">pandas</span>
+          <span class="tag">LogisticRegression</span>
+          <span class="tag">DecisionTreeClassifier</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 01</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab02.html" data-search="lab 02 eda exploratory data analysis machine learning pipeline cars_data pandas numpy seaborn matplotlib boxplot iqr outlier heatmap minmaxscaler random forest feature importance">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 02</span>
+          <span class="snippet-count">34 code blocks</span>
+        </div>
+        <h2>Exploratory Data Analysis &amp; ML Pipeline Practical</h2>
+        <p>Full EDA workflow on <code>cars_data.csv</code> (cleaning, IQR outliers, plots, heatmaps) plus preprocessing, MinMaxScaler, and Random Forest modeling.</p>
+        <div class="tag-list">
+          <span class="tag">pandas</span>
+          <span class="tag">seaborn</span>
+          <span class="tag">IQR</span>
+          <span class="tag">MinMaxScaler</span>
+          <span class="tag">RandomForest</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 02</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab03.html" data-search="lab 03 supervised learning 1 linear regression diabetes standardscaler correlation heatmap mse rmse r2 simple multiple regression">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 03</span>
+          <span class="snippet-count">12 code blocks</span>
+        </div>
+        <h2>Supervised Learning I — Linear Regression</h2>
+        <p>Load and preprocess the diabetes dataset, analyze feature correlations, and compare Multiple vs. Simple Linear Regression using MSE, RMSE, and R².</p>
+        <div class="tag-list">
+          <span class="tag">LinearRegression</span>
+          <span class="tag">StandardScaler</span>
+          <span class="tag">MSE / RMSE / R²</span>
+          <span class="tag">seaborn</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 03</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab04.html" data-search="lab 04 supervised learning 2 binary classification breast cancer logistic regression knn k-nearest neighbors svm support vector machines decision trees pca confusion matrix roc auc plot_tree">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 04</span>
+          <span class="snippet-count">27 code blocks</span>
+        </div>
+        <h2>Supervised Learning II — Classification Models</h2>
+        <p>Binary classification on the breast cancer dataset using Logistic Regression, KNN, SVM (linear &amp; RBF), and Decision Trees with PCA decision boundaries.</p>
+        <div class="tag-list">
+          <span class="tag">LogisticRegression</span>
+          <span class="tag">KNN</span>
+          <span class="tag">SVC</span>
+          <span class="tag">DecisionTree</span>
+          <span class="tag">PCA</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 04</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab06.html" data-search="lab 06 unsupervised learning clustering k-means kmeans hierarchical agglomerative dendrogram ward elbow method wcss iris scipy">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 06</span>
+          <span class="snippet-count">13 code blocks</span>
+        </div>
+        <h2>Unsupervised Learning — K-Means &amp; Hierarchical Clustering</h2>
+        <p>Cluster the Iris dataset using K-Means (with WCSS &amp; Elbow Method) and Agglomerative Hierarchical Clustering with Ward linkage dendrograms.</p>
+        <div class="tag-list">
+          <span class="tag">KMeans</span>
+          <span class="tag">Elbow Method</span>
+          <span class="tag">AgglomerativeClustering</span>
+          <span class="tag">scipy.dendrogram</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 06</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab07.html" data-search="lab 07 artificial neural network ann deep learning tensorflow keras sequential dense relu sigmoid binary_crossentropy confusion matrix classification report student performance">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 07</span>
+          <span class="snippet-count">6 code blocks</span>
+        </div>
+        <h2>Building an Artificial Neural Network (ANN)</h2>
+        <p>Design, compile, train, and evaluate a binary classification TensorFlow/Keras Sequential ANN on the student performance dataset.</p>
+        <div class="tag-list">
+          <span class="tag">tensorflow</span>
+          <span class="tag">keras.Sequential</span>
+          <span class="tag">binary_crossentropy</span>
+          <span class="tag">confusion_matrix</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 07</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <a class="lab-card" href="lab08.html" data-search="lab 08 lecture 8 ann multi-class classification artificial neural networks iris tensorflow keras pytorch dropout early stopping stratified k-fold overfitting">
+        <div class="card-top">
+          <span class="lab-num-badge">Lab Sheet 08 + Lecture 8</span>
+          <span class="snippet-count">5 code blocks</span>
+        </div>
+        <h2>Multi-Class Classification Using ANN</h2>
+        <p>Multi-class ANN workflow on Iris (scaling, Softmax, K-Fold CV, overfitting mitigation) paired with the verbatim Keras, PyTorch, Dropout, and EarlyStopping code from Lecture 8.</p>
+        <div class="tag-list">
+          <span class="tag">tensorflow.keras</span>
+          <span class="tag">torch.nn</span>
+          <span class="tag">Dropout</span>
+          <span class="tag">EarlyStopping</span>
+        </div>
+        <div class="card-footer">
+          <span>Open Lab Sheet 08</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+    </section>
+
+    <div id="empty-search" class="empty-search">
+      No lab sheets match your filter. Try searching for <code>pandas</code>, <code>LinearRegression</code>, <code>SVM</code>, <code>KMeans</code>, or <code>keras</code>.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    SLIIT Faculty of Computing · IT2011 Artificial Intelligence and Machine Learning (Y2S1 2026) · Note: Lab Sheet 05 is not included in the source set.
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
